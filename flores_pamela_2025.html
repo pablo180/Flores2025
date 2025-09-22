@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Para ti, PAMELA — Tus flores amarillas</title>
+<style>
+  :root{
+    --bg1:#0a111d; --bg2:#0f1a2b;
+    --leaf1:#19d3a6; --leaf2:#0ea27a; --stem:#0bbf6a;
+    --sun:#ffd31a; --disk:#6b3f16; --disk2:#9a6928;
+    --text1:#ffe56a; --text2:#ffd31a;
+    --headerH: 24vh;
+    --bouquetTop: 52%;
+    --bouquetW:  min(1400px, 96vw);
+    --ribbonBottom: 18vh;
+  }
+  @media (max-width: 960px){
+    :root{ --headerH: 22vh; --bouquetTop: 56%; --bouquetW: 96vw; --ribbonBottom: 16vh; }
+  }
+  @media (max-width: 600px){
+    :root{ --headerH: 20vh; --bouquetTop: 57%; --bouquetW: 98vw; --ribbonBottom: 15vh; }
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+    background: radial-gradient(1200px 700px at 50% 10%, #122238 0%, var(--bg1) 40%, var(--bg2) 100%);
+    color:white; overflow:hidden;
+  }
+
+  .title-wrap{
+    position:absolute; inset:0 0 auto 0; height:var(--headerH);
+    display:grid; place-items:center; pointer-events:none; padding:env(safe-area-inset-top) 12px 0;
+  }
+  h1{
+    margin:18px 12px 0; text-align:center; line-height:1.05;
+    font-weight:900; letter-spacing:.5px; font-size: clamp(24px, 6vw, 58px);
+    background: linear-gradient(180deg, var(--text1), var(--text2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow: 0 0 14px rgba(255,211,26,.35), 0 0 28px rgba(255,211,26,.25);
+  }
+
+  /* Ramo */
+  #bouquet{
+    position:absolute; left:50%; top:var(--bouquetTop);
+    transform:translate(-50%,-50%);
+    width:var(--bouquetW); height:auto; pointer-events:none;
+  }
+
+  .leaf-fill{fill:url(#leafGrad)} .leaf-fill2{fill:url(#leafGrad2)}
+  .stem{stroke:var(--stem); stroke-width:10; stroke-linecap:round; fill:none}
+
+  .ribbon{
+    position:absolute; left:50%; bottom:var(--ribbonBottom); transform:translateX(-50%);
+    padding:.6rem 1.1rem; border-radius:999px; font-weight:700; letter-spacing:.3px;
+    background:rgba(20, 255, 170, .12); border:1px solid rgba(20,255,170,.28);
+    box-shadow:0 8px 28px rgba(0,0,0,.35), inset 0 0 18px rgba(33,255,170,.12);
+    animation: rise 8s ease-in-out infinite;
+    font-size: clamp(12px, 2.2vw, 16px);
+  }
+  @keyframes rise{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-10px)}}
+
+  /* Nueva barra inferior con el texto de instrucción */
+  .subtitle-bottom{
+    position:absolute; left:50%; bottom:calc(env(safe-area-inset-bottom) + 3vh);
+    transform:translateX(-50%);
+    display:flex; align-items:center; gap:.6rem;
+    padding:.55rem 1rem; border-radius:999px;
+    font-weight:700; letter-spacing:.2px;
+    font-size: clamp(12px, 2.4vw, 16px);
+    background: radial-gradient(120% 180% at 20% 10%, rgba(30,255,180,.18), rgba(20,200,150,.12));
+    border:1px solid rgba(30,255,180,.35);
+    box-shadow: 0 8px 28px rgba(0,0,0,.35), inset 0 0 24px rgba(33,255,170,.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    cursor: default;
+    user-select:none;
+  }
+  .spark{width:.6rem; height:.6rem; border-radius:50%; background:#ffd31a; box-shadow:0 0 8px #ffd31a, 0 0 16px #ffd31a66; animation: blink 1.6s infinite ease-in-out;}
+  .spark:nth-child(1){animation-delay:.0s}
+  .spark:nth-child(2){animation-delay:.3s}
+  .spark:nth-child(3){animation-delay:.6s}
+  @keyframes blink{0%,100%{opacity:.3; transform:translateY(0)}50%{opacity:1; transform:translateY(-2px)}}
+
+  #fw{position:absolute; inset:0; pointer-events:auto; touch-action:manipulation;}
+</style>
+</head>
+<body>
+  <canvas id="fw" aria-label="Lienzo de fuegos artificiales" title="Haz clic o toca para fuegos artificiales en el centro"></canvas>
+
+  <div class="title-wrap">
+    <div>
+      <h1>Para ti, PAMELA — tus flores amarillas</h1>
+      <!-- quitamos el subtítulo superior -->
+    </div>
+  </div>
+
+  <div id="bouquet" role="img" aria-label="Ramo de girasoles amarillos">
+    <svg viewBox="0 0 1600 1000" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#20f4b8"/>
+          <stop offset="100%" stop-color="#0aa36f"/>
+        </linearGradient>
+        <linearGradient id="leafGrad2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#13d09e"/>
+          <stop offset="100%" stop-color="#0a8f66"/>
+        </linearGradient>
+        <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="2.5" result="b" />
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <g id="sunflower">
+          <g fill="#ffd31a">
+            <!-- 16 pétalos -->
+            <g transform="rotate(0)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(22.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(45)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(67.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(90)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(112.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(135)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(157.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(180)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(202.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(225)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(247.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(270)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(292.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(315)"><ellipse rx="22" ry="56" cy="-70"/></g>
+            <g transform="rotate(337.5)"><ellipse rx="22" ry="56" cy="-70"/></g>
+          </g>
+          <circle r="40" fill="#6b3f16"></circle>
+          <circle r="28" fill="#9a6928"></circle>
+        </g>
+      </defs>
+
+      <!-- Base -->
+      <g opacity=".85">
+        <ellipse class="leaf-fill" cx="800" cy="900" rx="330" ry="72"/>
+        <ellipse class="leaf-fill2" cx="730" cy="870" rx="240" ry="58"/>
+        <ellipse class="leaf-fill" cx="870" cy="870" rx="240" ry="58"/>
+      </g>
+
+      <!-- Punto de convergencia -->
+      <g filter="url(#softGlow)"><circle cx="800" cy="870" r="8" fill="#18e3aa"/></g>
+
+      <!-- Tallos (uno por flor) convergiendo al centro -->
+      <g id="stems" filter="url(#softGlow)">
+        <!-- fila atrás -->
+        <path class="stem" d="M800,870 C760,760 660,560 520,240"/>
+        <path class="stem" d="M800,870 C780,760 710,560 680,240"/>
+        <path class="stem" d="M800,870 C800,760 820,560 840,240"/>
+        <path class="stem" d="M800,870 C820,760 900,560 1000,240"/>
+        <path class="stem" d="M800,870 C860,760 1040,560 1160,240"/>
+        <!-- fila frente -->
+        <path class="stem" d="M800,870 C760,800 680,640 600,320"/>
+        <path class="stem" d="M800,870 C780,800 760,640 760,320"/>
+        <path class="stem" d="M800,870 C820,800 900,640 920,320"/>
+        <path class="stem" d="M800,870 C860,800 1020,640 1080,320"/>
+      </g>
+
+      <!-- Hojas pegadas al tallo -->
+      <g filter="url(#softGlow)" opacity=".95">
+        <!-- atrás -->
+        <ellipse class="leaf-fill2" cx="600" cy="420" rx="20" ry="40" transform="rotate(-28 600 420)"/>
+        <ellipse class="leaf-fill"  cx="700" cy="420" rx="18" ry="36" transform="rotate(-18 700 420)"/>
+        <ellipse class="leaf-fill2" cx="840" cy="420" rx="20" ry="40"/>
+        <ellipse class="leaf-fill"  cx="960" cy="420" rx="18" ry="36" transform="rotate(18 960 420)"/>
+        <ellipse class="leaf-fill2" cx="1080" cy="420" rx="20" ry="40" transform="rotate(26 1080 420)"/>
+        <!-- frente -->
+        <ellipse class="leaf-fill"  cx="640" cy="520" rx="18" ry="36" transform="rotate(-22 640 520)"/>
+        <ellipse class="leaf-fill2" cx="720" cy="520" rx="20" ry="40" transform="rotate(-10 720 520)"/>
+        <ellipse class="leaf-fill"  cx="880" cy="520" rx="18" ry="36" transform="rotate(10 880 520)"/>
+        <ellipse class="leaf-fill2" cx="1000" cy="520" rx="20" ry="40" transform="rotate(22 1000 520)"/>
+      </g>
+
+      <!-- Flores -->
+      <g filter="url(#softGlow)">
+        <!-- atrás -->
+        <use href="#sunflower" x="520" y="240"/>
+        <use href="#sunflower" x="680" y="240"/>
+        <use href="#sunflower" x="840" y="240"/>
+        <use href="#sunflower" x="1000" y="240"/>
+        <use href="#sunflower" x="1160" y="240"/>
+        <!-- frente un poco más grande -->
+        <g transform="scale(1.12) translate(-60,30)">
+          <use href="#sunflower" x="600" y="320"/>
+          <use href="#sunflower" x="760" y="320"/>
+          <use href="#sunflower" x="920" y="320"/>
+          <use href="#sunflower" x="1080" y="320"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="ribbon">Con cariño, tus flores siempre brillan ✨</div>
+
+  <!-- Subtítulo bonito en la parte inferior -->
+  <div class="subtitle-bottom" aria-hidden="true">
+    <div class="spark"></div>
+    <span>Haz clic o toca para más fuegos artificiales</span>
+    <div class="spark"></div><div class="spark"></div>
+  </div>
+
+<script>
+// ---- Fireworks responsive ----
+(function(){
+  const c = document.getElementById('fw');
+  const ctx = c.getContext('2d');
+  let w,h,dpr;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    w = c.width = Math.floor(innerWidth * dpr);
+    h = c.height = Math.floor(innerHeight * dpr);
+    c.style.width = '100vw'; c.style.height = '100vh';
+  }
+  addEventListener('resize', resize, {passive:true}); resize();
+
+  const gravity=0.03, friction=0.992;
+  const rockets=[], particles=[];
+  const CX=()=> w/2, CY=()=> Math.max(h*0.25, 180*dpr);
+
+  function rnd(a,b){return Math.random()*(b-a)+a}
+  function hsla(h,s,l,a){return `hsla(${h},${s}%,${l}%,${a})`}
+
+  function launchToCenter(){
+    const x0 = rnd(w*0.25, w*0.75), y0 = h;
+    const tx = CX(), ty = CY();
+    const ang = Math.atan2(ty-y0, tx-x0);
+    const sp = rnd(9,11);
+    rockets.push({x:x0,y:y0,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,color:Math.floor(rnd(40,60)),targetY:ty});
+  }
+
+  function explode(x,y,hue){
+    const n = 230;
+    for(let i=0;i<n;i++){
+      const ang=(i/n)*Math.PI*2 + rnd(-0.03,0.03);
+      const sp=rnd(2,7);
+      particles.push({x,y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1.5,color:hue+rnd(-10,10)});
+    }
+  }
+
+  function step(){
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle='rgba(0,0,0,0.28)';
+    ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='lighter';
+
+    for(let i=rockets.length-1;i>=0;i--){
+      const r=rockets[i];
+      r.vy+=gravity; r.x+=r.vx; r.y+=r.vy;
+      ctx.beginPath(); ctx.arc(r.x,r.y,2.6*dpr,0,Math.PI*2);
+      ctx.fillStyle=hsla(52,100,60,1); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(r.x,r.y);
+      ctx.lineTo(r.x-r.vx*3, r.y-r.vy*3);
+      ctx.strokeStyle=hsla(r.color,100,60,0.75);
+      ctx.lineWidth=1.8*dpr; ctx.stroke();
+      if(r.y<=r.targetY){ explode(r.x,r.y,r.color); rockets.splice(i,1); }
+    }
+
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      p.vx*=friction; p.vy=p.vy*friction+gravity*0.5; p.x+=p.vx; p.y+=p.vy; p.life-=0.008;
+      if(p.life<=0){particles.splice(i,1); continue}
+      ctx.beginPath(); ctx.arc(p.x,p.y,2.2*dpr*p.life,0,Math.PI*2);
+      ctx.fillStyle=hsla(p.color,100,60,Math.max(p.life,0)); ctx.fill();
+    }
+    requestAnimationFrame(step);
+  }
+  step();
+
+  function burst(){ launchToCenter(); setTimeout(launchToCenter,220); setTimeout(launchToCenter,420); }
+  c.addEventListener('click', burst);
+  c.addEventListener('touchstart', ()=> burst(), {passive:true});
+  setTimeout(burst, 500);
+})();
+</script>
+</body>
+</html>
